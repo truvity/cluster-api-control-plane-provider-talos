@@ -6,17 +6,20 @@ github_repo = "talos-systems/cluster-api-control-plane-provider-talos"
 match_deps = "^github.com/(talos-systems/[a-zA-Z0-9-]+)$"
 
 # previous release
-previous = "v0.5.12"
+previous = "v0.5.13"
 
-pre_release = false
+pre_release = true
 
 preface = """\
 """
 
 [notes]
 
-[notes.talos]
-    title = "Talos Linux"
+[notes.spread]
+    title = "Failure Domain Spreading"
         description = """\
-CACPPT updated for Talos 1.13.
+Control plane machines are now spread across failure domains using a least-used
+selection (matching KubeadmControlPlane behavior) instead of random placement.
+Only failure domains marked with `controlPlane: true` are considered, falling back
+to all failure domains when none are explicitly marked for control plane use.
 """
